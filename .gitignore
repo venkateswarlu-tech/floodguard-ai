@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.zip
+.env
+.env.*
+!.env.example
+*.env
+.DS_Store
+# Ignore nested duplicate backup folder if present
+/floodguardai-main/

@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-bg: #09090b;
+  --app-surface: #111114;
+  --app-surface-2: #18181b;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-border-hover: rgba(255, 255, 255, 0.14);
+  --app-text: #f4f4f5;
+  --app-muted: #a1a1aa;
+}
+
+html.light-theme {
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-2: #f1f5f9;
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-border-hover: rgba(15, 23, 42, 0.16);
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+}
+
+@layer base {
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle modern view transition */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: view-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Harmonize all existing cards/panels to crisp neutral modern dark surfaces */
+.bg-slate-900,
+.bg-slate-900\/90,
+.bg-slate-900\/80 {
+  background-color: var(--app-surface) !important;
+}
+
+.bg-slate-950,
+.bg-slate-950\/90,
+.bg-slate-950\/80,
+.bg-slate-950\/60 {
+  background-color: var(--app-surface-2) !important;
+}
+
+.border-slate-800,
+.border-slate-800\/90,
+.border-slate-800\/80 {
+  border-color: var(--app-border) !important;
+}
+
+.border-slate-700,
+.border-slate-700\/80 {
+  border-color: var(--app-border-hover) !important;
+}
+
+/* Remove harsh glowing drop-shadows in favor of clean modern elevation */
+.shadow-cyan-950,
+.shadow-cyan-500\/20,
+.shadow-cyan-500\/30,
+.shadow-rose-950 {
+  --tw-shadow-color: rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Crisp Light Mode overrides when user toggles Light Mode */
+html.light-theme body,
+html.light-theme .app-shell {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.light-theme .app-header,
+html.light-theme .app-sidebar {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light-theme .app-card {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+html.light-theme .text-white,
+html.light-theme .text-zinc-100,
+html.light-theme .text-slate-100,
+html.light-theme .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.light-theme .text-zinc-300,
+html.light-theme .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light-theme .text-zinc-400,
+html.light-theme .text-slate-400,
+html.light-theme .text-zinc-500 {
+  color: #64748b !important;
+}
+
+html.light-theme .bg-zinc-900,
+html.light-theme .bg-zinc-950,
+html.light-theme .bg-\[\#111114\],
+html.light-theme .bg-\[\#18181B\] {
+  background-color: #ffffff !important;
+}
+
+html.light-theme input,
+html.light-theme select,
+html.light-theme textarea {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html.light-theme .dark-hud-map .leaflet-tile-pane {
+  filter: none !important;
+}
+
+/* Minimal modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+}
+
+/* Modern Leaflet Map styling */
+.leaflet-container {
+  background: #111114 !important;
+  font-family: 'Inter', sans-serif !important;
+  border-radius: 12px;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #18181b !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55) !important;
+}
+
+.leaflet-popup-tip {
+  background: #18181b !important;
+}
+
+.dark-hud-map .leaflet-tile-pane {
+  filter: invert(0.95) hue-rotate(180deg) brightness(0.92) contrast(0.94) saturate(0.45) !important;
+}
+
+/* Clean subtle marker pulse */
+@keyframes ring-pulse-red {
+  0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes ring-pulse-orange {
+  0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+  70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+  100% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+.pulse-marker-critical {
+  animation: ring-pulse-red 2s ease-in-out infinite;
+}
+
+.pulse-marker-high {
+  animation: ring-pulse-orange 2.4s ease-in-out infinite;
+}
+
+/* Eye-catching blinking glow animation for FloodGuard AI Chatbot launcher */
+@keyframes chatbot-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75), 0 12px 34px -4px rgba(37, 99, 235, 0.75);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.03);
+    box-shadow: 0 0 0 12px rgba(56, 189, 248, 0), 0 16px 42px -4px rgba(56, 189, 248, 0.9);
+  }
+}
+
+.chatbot-blink {
+  animation: chatbot-blink 1.5s ease-in-out infinite;
+}
+
+.chatbot-blink:hover {
+  animation: none;
+  opacity: 1;
+}
