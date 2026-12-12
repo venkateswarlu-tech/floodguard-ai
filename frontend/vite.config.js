@@ -20,16 +20,6 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: false,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          leaflet: ['leaflet', 'react-leaflet'],
-          charts: ['recharts'],
-          icons: ['lucide-react']
-        }
-      }
-    }
+    sourcemap: false
   }
 });
