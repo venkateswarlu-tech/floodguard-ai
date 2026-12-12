@@ -169,18 +169,6 @@ export const Navbar = ({
     speakAlert(summary);
   };
 
-  const query = pageSearch.trim().toLowerCase();
-  const filteredGroups = PAGE_GROUPS.map((g) => ({
-    ...g,
-    items: g.items.filter(
-      (item) =>
-        !query ||
-        item.label.toLowerCase().includes(query) ||
-        item.desc.toLowerCase().includes(query) ||
-        g.group.toLowerCase().includes(query)
-    )
-  })).filter((g) => g.items.length > 0);
-
   return (
     <header className="app-header h-14 border-b border-white/[0.07] bg-[#0D0D10]/85 backdrop-blur-md px-4 lg:px-6 flex items-center justify-between z-30 sticky top-0">
       {/* Left: Hamburger Menu Icon (☰) + Brand + Current Page */}
